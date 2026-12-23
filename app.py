@@ -62,7 +62,7 @@ td.act{white-space:nowrap;text-align:right}td.act form{display:inline}
 <tr><td>{{ m.name }}</td><td><span class="tag">{{ m.loader }}</span></td><td>{{ m.mc_version }}</td>
 <td>{{ m.created_at.strftime('%d.%m.%Y') if m.created_at else '' }}</td>
 <td class="act"><a class="btn ghost" href="{{ url_for('edit', id=m._id) }}">Bearbeiten</a>
-<form method="post" action="{{ url_for('delete', id=m._id) }}" onsubmit="return confirm('{{ m.name|e }} löschen?')"><button class="del">Löschen</button></form></td></tr>
+<form method="post" action="{{ url_for('delete', id=m._id) }}" onsubmit="return confirm({{ (m.name ~ ' löschen?')|tojson|forceescape }})"><button class="del">Löschen</button></form></td></tr>
 {% else %}<tr><td colspan="5">Keine Mods gefunden.</td></tr>{% endfor %}
 </table>
 </main></body></html>"""
