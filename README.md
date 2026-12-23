@@ -9,6 +9,8 @@ are stored, not the mod files.
 |---|---|
 | `upload.py` | Creates database `minecraft` with collection `mods` (if missing) and lets you enter mods in the console: name, loader (Fabric, Forge, NeoForge, Quilt) and Minecraft version. |
 | `download.py` | Downloads all mods, or filters by loader, Minecraft version and/or part of the name. Prints them and can save them to a JSON file. |
+| `app.py` | Web page to add, edit, delete, filter and sort mods: `python app.py`, then open http://127.0.0.1:5000. Local use only, it has no login. |
+| `seed.py` | Fills the collection with test mods; safe to run again (no duplicates). |
 
 `db.py` holds the shared connection code. Saved files use MongoDB Extended JSON, so `_id` and
 dates are kept.
